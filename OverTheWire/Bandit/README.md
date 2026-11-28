@@ -6,9 +6,7 @@
 
 **Learning Linux Through Hands-On Security Challenges**
 
-*OverTheWire • Bandit • Linux • Bash • SSH • CLI*
-
-<br>
+*OverTheWire · Bandit · Linux · Bash · SSH · CLI*
 
 [![Linux](https://img.shields.io/badge/Linux-FCC624?style=for-the-badge&logo=linux&logoColor=black)](https://www.linux.org/)
 [![Bash](https://img.shields.io/badge/Bash-4EAA25?style=for-the-badge&logo=gnubash&logoColor=white)](https://www.gnu.org/software/bash/)
@@ -17,82 +15,86 @@
 [![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)](https://git-scm.com/)
 [![Markdown](https://img.shields.io/badge/Markdown-000000?style=for-the-badge&logo=markdown&logoColor=white)](https://www.markdownguide.org/)
 
-<br>
-
-Part of the [Linux-Writeups](../../../README.md) repository.
+Part of the [Linux-Writeups](../../Readme.md) repository.
 
 </div>
 
-<br>
+---
 
 > **Spoiler Warning**
 >
-> This section contains solutions and methodologies for OverTheWire Bandit levels. If you're currently playing Bandit, attempt each level yourself before reading the corresponding writeup.
+> This section contains solutions and methodologies for OverTheWire Bandit levels. Attempt each challenge independently before consulting the corresponding writeup.
 >
-> **Passwords are intentionally omitted** to respect the spirit of the challenge and encourage genuine learning.
+> **Passwords and authentication secrets are intentionally excluded** from this public repository.
 
 ---
 
 ## Table of Contents
 
-- [About the Challenge](#-about-the-challenge)
-- [Learning Objectives](#-learning-objectives)
-- [What You'll Find](#-what-youll-find)
-- [Learning Methodology](#-learning-methodology)
-- [Topics Covered](#-topics-covered)
-- [Progress](#-progress)
-- [Writeups](#-writeups)
-- [Repository Structure](#-repository-structure)
-- [Command Reference](#-command-reference)
-- [Skills Developed](#-skills-developed)
-- [Technologies & Tools](#-technologies--tools)
-- [Ethical Use](#-ethical-use)
-- [Resources](#-resources)
-- [Roadmap](#-roadmap)
-- [Acknowledgments](#-acknowledgments)
-- [Author](#-author)
+- [About the Challenge](#about-the-challenge)
+- [Learning Objectives](#learning-objectives)
+- [Environment and Connection](#environment-and-connection)
+- [Documentation Methodology](#documentation-methodology)
+- [Topics Covered](#topics-covered)
+- [Challenge Progress](#challenge-progress)
+- [Writeups](#writeups)
+- [Repository Structure](#repository-structure)
+- [Command Reference](#command-reference)
+- [Skills Developed](#skills-developed)
+- [Technologies and Tools](#technologies-and-tools)
+- [Security and Credential Handling](#security-and-credential-handling)
+- [Resources](#resources)
+- [Roadmap](#roadmap)
+- [Acknowledgments](#acknowledgments)
+- [Author](#author)
 
 ---
 
 ## About the Challenge
 
-[OverTheWire Bandit](https://overthewire.org/wargames/bandit/) is a beginner-friendly wargame designed to introduce Linux command-line fundamentals through practical security challenges.
+[OverTheWire Bandit](https://overthewire.org/wargames/bandit/) is a beginner-friendly Linux wargame designed to introduce command-line fundamentals through practical security challenges.
 
-Each level presents a specific objective that requires investigating the environment, understanding available tools, and applying Linux commands to retrieve the information needed to progress.
+Each level presents a specific objective that requires investigating the environment, understanding available tools, and applying Linux commands to obtain the information needed to progress.
 
-This section documents my personal progress through Bandit.
+This project documents my personal journey through Bandit, starting from **Level 0 and progressing through Level 33**.
 
-The objectives are to:
+The main objectives are to:
 
 - Improve Linux command-line proficiency.
-- Understand how Linux commands work in practical scenarios.
+- Understand Linux filesystem navigation and file management.
 - Develop familiarity with SSH and remote environments.
-- Learn file analysis, permissions, and data manipulation.
-- Document each level with structured explanations and practical examples.
-- Understand the reasoning behind each solution rather than simply memorizing commands.
+- Learn file analysis, permissions, and ownership.
+- Practice text processing and data manipulation.
+- Understand networking and service interaction.
+- Develop systematic enumeration and troubleshooting techniques.
+- Document practical solutions with clear technical explanations.
 
-Every writeup reflects hands-on experimentation and an ongoing learning process.
+Every writeup is based on hands-on experimentation and focuses on understanding the reasoning behind each solution rather than simply memorizing commands.
 
 ---
 
 ## Learning Objectives
 
 ### Linux Fundamentals
+
 - Command-line proficiency
 - Filesystem navigation
 - File and directory manipulation
 - Hidden files
 - File types
-- File permissions
+- File permissions and ownership
 
-### Shell & Bash
+### Shell and Bash
+
 - Bash commands
 - Pipes and redirection
 - Command chaining
 - Text processing
+- Environment variables
 - Command substitution
 
 ### Security Foundations
+
 - SSH authentication
 - User accounts
 - File permissions
@@ -101,6 +103,7 @@ Every writeup reflects hands-on experimentation and an ongoing learning process.
 - Basic enumeration
 
 ### Data Analysis
+
 - File identification
 - Text extraction
 - Encoding and decoding
@@ -109,39 +112,61 @@ Every writeup reflects hands-on experimentation and an ongoing learning process.
 - Hexadecimal representation
 
 ### Problem Solving
-- Logical thinking
+
+- Logical reasoning
 - Investigation
 - Troubleshooting
 - Research
 - Experimentation
 
-This section represents learning and practice, not claims of professional-level expertise.
+This project represents continuous learning and practical development, not a claim of professional-level expertise.
 
 ---
 
-## What You'll Find
+## Environment and Connection
 
-Each documented level may include:
+### Environment
 
-- Challenge overview
-- Objective
-- Initial analysis
-- Commands used
-- Explanation of each command
-- Step-by-step solution
-- Reasoning behind the approach
-- Linux concepts involved
-- Supporting screenshots
-- Lessons learned
-- Key takeaways
+| Component | Configuration |
+|---|---|
+| Operating System | Kali Linux |
+| Challenge Platform | OverTheWire |
+| Game | Bandit |
+| Remote Access | SSH |
+| SSH Port | `2220` |
+| Documentation | Markdown |
+| Version Control | Git |
+| Hosting Platform | GitHub |
 
-> **The goal is understanding, not command memorization.**
+### SSH Connection
+
+The initial connection to Bandit is established using:
+
+```bash
+ssh bandit0@bandit.labs.overthewire.org -p 2220
+```
+
+Each subsequent level requires authentication using the credentials obtained from the previous challenge.
 
 ---
 
-## Learning Methodology
+## Documentation Methodology
 
-Each challenge follows a structured approach:
+Every challenge follows a structured approach to ensure that the writeups are technically accurate, understandable, and reproducible.
+
+### Standard Writeup Structure
+
+1. **Objective** — Description of the challenge and its goal.
+2. **Initial Access** — Connection to the current Bandit account.
+3. **Enumeration** — Inspection of the available environment.
+4. **Investigation** — Analysis of relevant files, permissions, services, or other information.
+5. **Solution** — Commands and procedures used to solve the challenge.
+6. **Technical Explanation** — Explanation of commands and underlying concepts.
+7. **Key Takeaways** — Important lessons learned.
+8. **Screenshots** — Supporting terminal evidence.
+9. **Next Level** — Verification of access to the next account.
+
+### Learning Workflow
 
 ```text
 Challenge
@@ -153,7 +178,7 @@ Understand the Objective
 Inspect the Environment
     |
     v
-Research / Experiment
+Research and Experiment
     |
     v
 Test Linux Commands
@@ -168,22 +193,26 @@ Document the Solution
 Record Lessons Learned
 ```
 
-The focus is on methodology and reasoning, not simply finding a command that works.
+The focus is on methodology, practical investigation, and technical understanding.
 
 ---
 
 ## Topics Covered
 
+The following topics represent the areas explored throughout the challenges.
+
 ### Linux Fundamentals
+
 - Linux filesystem
 - Directories
 - Absolute and relative paths
 - Hidden files
 - File manipulation
 - File types
-- Standard input/output
+- Standard input and output
 
-### Shell & Bash
+### Shell and Bash
+
 - Bash
 - Pipes
 - Redirection
@@ -193,17 +222,20 @@ The focus is on methodology and reasoning, not simply finding a command that wor
 - Command substitution
 
 ### File Analysis
+
 `file` · `find` · `grep` · `strings` · `head` · `tail` · `sort` · `uniq` · `cut` · `tr` · `wc`
 
-### Permissions & Ownership
-- Read / Write / Execute
+### Permissions and Ownership
+
+- Read, write, and execute permissions
 - Users and groups
-- Ownership
+- File ownership
 - `chmod`
 - SUID
 - Permission analysis
 
-### Data & Encoding
+### Data and Encoding
+
 - Base64
 - Hexadecimal
 - Hexdumps
@@ -212,6 +244,7 @@ The focus is on methodology and reasoning, not simply finding a command that wor
 - File formats
 
 ### Networking
+
 - SSH
 - Ports
 - Services
@@ -219,88 +252,130 @@ The focus is on methodology and reasoning, not simply finding a command that wor
 - Network communication
 - Netcat
 
+Topics will be expanded as they are encountered and investigated.
+
 ---
 
-## Progress
+## Challenge Progress
 
-| Level | Status |
-|:---|:---:|
-| 0 → 1 | Completed |
-| 1 → 2 | Completed |
-| 2 → 3 | Completed |
-| 3 → 4 | Not documented |
-| 4 → 5 | Not documented |
-| 5 → 6 | Not documented |
-| 6 → 7 | Not documented |
-| 7 → 8 | Not documented |
-| 8 → 9 | Not documented |
-| 9 → 10 | Not documented |
-| 10 → 11 | Not documented |
-| 11 → 12 | Not documented |
+The following checklist tracks the documentation of each level transition.
 
-**Legend:** Completed = Writeup available · Not documented = Writeup not yet available.
+### Initial Access
 
-This table tracks documentation progress rather than claiming completion of the entire wargame.
+- [ ] Level 0 — Initial SSH connection
+
+### Level Transitions
+
+- [ ] Level 0 → Level 1
+- [ ] Level 1 → Level 2
+- [ ] Level 2 → Level 3
+- [ ] Level 3 → Level 4
+- [ ] Level 4 → Level 5
+- [ ] Level 5 → Level 6
+- [ ] Level 6 → Level 7
+- [ ] Level 7 → Level 8
+- [ ] Level 8 → Level 9
+- [ ] Level 9 → Level 10
+- [ ] Level 10 → Level 11
+- [ ] Level 11 → Level 12
+- [ ] Level 12 → Level 13
+- [ ] Level 13 → Level 14
+- [ ] Level 14 → Level 15
+- [ ] Level 15 → Level 16
+- [ ] Level 16 → Level 17
+- [ ] Level 17 → Level 18
+- [ ] Level 18 → Level 19
+- [ ] Level 19 → Level 20
+- [ ] Level 20 → Level 21
+- [ ] Level 21 → Level 22
+- [ ] Level 22 → Level 23
+- [ ] Level 23 → Level 24
+- [ ] Level 24 → Level 25
+- [ ] Level 25 → Level 26
+- [ ] Level 26 → Level 27
+- [ ] Level 27 → Level 28
+- [ ] Level 28 → Level 29
+- [ ] Level 29 → Level 30
+- [ ] Level 30 → Level 31
+- [ ] Level 31 → Level 32
+- [ ] Level 32 → Level 33
+
+**Progress tracking:** A transition is marked completed only after its solution has been performed, understood, and documented.
 
 ---
 
 ## Writeups
 
-The following levels are currently documented:
+Individual challenge writeups will be stored in the `levels/` directory.
 
-| Level | Writeup | Main Focus |
-|:---:|---|---|
-| 0 → 1 | [Level 0 to 1](levels/level_0_to_1.md) | Initial SSH connection and file reading |
-| 1 → 2 | [Level 1 to 2](levels/level_1_to_2.md) | Working with filenames containing special characters |
-| 2 → 3 | [Level 2 to 3](levels/level_2_to_3.md) | Handling filenames containing spaces |
+Each writeup will follow this naming convention:
 
-Additional writeups will be added as progress continues.
+| Challenge | Documentation |
+|---|---|
+| Level 0 → Level 1 | `level_0_to_1.md` |
+| Level 1 → Level 2 | `level_1_to_2.md` |
+| Level 2 → Level 3 | `level_2_to_3.md` |
+| Level 3 → Level 4 | `level_3_to_4.md` |
+| ... | ... |
+| Level 32 → Level 33 | `level_32_to_33.md` |
+
+Each document will contain its corresponding commands, explanations, technical observations, and screenshot references.
+
+Writeups will be added as the challenges are completed.
 
 ---
 
 ## Repository Structure
 
 ```text
-OverTheWire/
-└── Bandit/
-    │
-    ├── README.md
-    │
-    ├── levels/
-    │   ├── level_0_to_1.md
-    │   ├── level_1_to_2.md
-    │   └── level_2_to_3.md
-    │
-    └── screenshots/
-        ├── firstlogin.png
-        ├── given-credentials.png
-        ├── level0_1-ls-cat.png
-        ├── level1_2-login.png
-        ├── level1_2-ls-cat.png
-        ├── level2_3-login-ls-cat-space.png
-        ├── level2_3-login.png
-        └── theoverthewiredata/
+Bandit/
+│
+├── README.md
+│
+├── levels/
+│   ├── level_0_to_1.md
+│   ├── level_1_to_2.md
+│   ├── level_2_to_3.md
+│   ├── ...
+│   └── level_32_to_33.md
+│
+└── screenshots/
+    ├── level_0_to_1_01.png
+    ├── level_0_to_1_02.png
+    ├── level_1_to_2_01.png
+    ├── ...
+    └── level_32_to_33_01.png
 ```
+
+The structure above represents the intended organization as the project develops. Files will be created as their respective challenges are documented.
+
+### Directory Description
+
+| Directory / File | Description |
+|---|---|
+| `README.md` | Project overview, objectives, and progress |
+| `levels/` | Individual Markdown challenge writeups |
+| `screenshots/` | Supporting terminal screenshots |
 
 ---
 
 ## Command Reference
 
-The following commands are documented in the main Linux repository:
+Useful Linux commands encountered throughout Bandit are also documented in the main Linux-Writeups repository.
 
 | Command | Purpose | Documentation |
 |---|---|---|
-| `ls` | List directory contents | [ls.md](../../../Linux-Fundamentals/commands/ls.md) |
-| `cat` | Display file contents | [cat.md](../../../Linux-Fundamentals/commands/cat.md) |
-| `file` | Identify file types | [file.md](../../../Linux-Fundamentals/commands/file.md) |
-| `find` | Search for files | [find.md](../../../Linux-Fundamentals/commands/find.md) |
-| `grep` | Search text patterns | [grep.md](../../../Linux-Fundamentals/commands/grep.md) |
-| `sort` | Sort lines of text | [sort.md](../../../Linux-Fundamentals/commands/sort.md) |
-| `strings` | Extract readable strings | [strings.md](../../../Linux-Fundamentals/commands/strings.md) |
-| `uniq` | Filter repeated lines | [uniq.md](../../../Linux-Fundamentals/commands/uniq.md) |
-| `ssh` | Connect to remote systems | [ssh.md](../../../Linux-Fundamentals/commands/ssh.md) |
+| `ls` | List directory contents | [ls.md](../../Linux-Fundamentals/commands/ls.md) |
+| `cat` | Display file contents | [cat.md](../../Linux-Fundamentals/commands/cat.md) |
+| `file` | Identify file types | [file.md](../../Linux-Fundamentals/commands/file.md) |
+| `find` | Search for files | [find.md](../../Linux-Fundamentals/commands/find.md) |
+| `grep` | Search text patterns | [grep.md](../../Linux-Fundamentals/commands/grep.md) |
+| `sort` | Sort lines of text | [sort.md](../../Linux-Fundamentals/commands/sort.md) |
+| `strings` | Extract readable strings | [strings.md](../../Linux-Fundamentals/commands/strings.md) |
+| `uniq` | Filter repeated lines | [uniq.md](../../Linux-Fundamentals/commands/uniq.md) |
+| `ssh` | Connect to remote systems | [ssh.md](../../Linux-Fundamentals/commands/ssh.md) |
 
-Additional commands will be documented as they become relevant.
+Additional commands will be referenced or documented as they become relevant.
 
 ---
 
@@ -308,22 +383,24 @@ Additional commands will be documented as they become relevant.
 
 | Area | Skills |
 |---|---|
-| Linux | CLI, filesystem, file manipulation |
+| Linux | CLI, filesystem navigation, file manipulation |
 | Bash | Commands, pipelines, text processing |
 | Networking | SSH, ports, remote connections |
 | Security | Authentication, enumeration, permissions |
 | Problem Solving | Analysis, experimentation, troubleshooting |
 | Documentation | Technical writing and reproducible methodology |
+| Version Control | Git, commits, repository organization |
 
-These skills are continuously developed through hands-on practice.
+These skills are continuously developed through practical exercises.
 
 ---
 
-## Technologies & Tools
+## Technologies and Tools
 
 <div align="left">
 
 [![Linux](https://img.shields.io/badge/Linux-FCC624?style=flat-square&logo=linux&logoColor=black)](https://www.linux.org/)
+[![Kali Linux](https://img.shields.io/badge/Kali_Linux-557C94?style=flat-square&logo=kalilinux&logoColor=white)](https://www.kali.org/)
 [![Bash](https://img.shields.io/badge/Bash-4EAA25?style=flat-square&logo=gnubash&logoColor=white)](https://www.gnu.org/software/bash/)
 [![OpenSSH](https://img.shields.io/badge/OpenSSH-000000?style=flat-square&logo=openssh&logoColor=white)](https://www.openssh.com/)
 [![Git](https://img.shields.io/badge/Git-F05032?style=flat-square&logo=git&logoColor=white)](https://git-scm.com/)
@@ -334,13 +411,21 @@ These skills are continuously developed through hands-on practice.
 
 ---
 
-## Ethical Use
+## Security and Credential Handling
 
-This section is intended for educational purposes only.
+This project is intended for educational purposes.
 
-All challenges are performed within OverTheWire Bandit, an environment explicitly designed for authorized security learning.
+All challenges are performed within the OverTheWire Bandit environment, which is specifically designed for authorized security learning.
 
-Security techniques and concepts documented here should only be applied to systems for which explicit authorization has been granted.
+The following practices are maintained:
+
+- Discovered passwords are not published in this repository.
+- Private keys and authentication secrets are never committed.
+- Screenshots containing sensitive credentials must be redacted.
+- Passwords are managed locally during practical exercises.
+- Technical writeups use placeholders whenever credentials are required.
+
+Security concepts documented here should only be applied to systems for which explicit authorization has been granted.
 
 ---
 
@@ -351,22 +436,24 @@ Security techniques and concepts documented here should only be applied to syste
 - [GNU Bash Reference Manual](https://www.gnu.org/software/bash/manual/)
 - [Linux man-pages](https://man7.org/linux/man-pages/)
 - [OpenSSH Documentation](https://www.openssh.com/manual.html)
+- [GNU Coreutils Manual](https://www.gnu.org/software/coreutils/manual/)
 
-For additional Linux learning materials, see the main repository's [Resources](../../../Resources/) and [Linux Fundamentals](../../../Linux-Fundamentals/) sections.
+For additional Linux learning materials, see the main repository's [Resources](../../Resources/) and [Linux Fundamentals](../../Linux-Fundamentals/) sections.
 
 ---
 
 ## Roadmap
 
-- [x] Start documenting Bandit
-- [x] Document initial levels
-- [x] Organize Bandit writeups and screenshots
-- [ ] Continue progressing through Bandit
-- [ ] Expand level documentation
-- [ ] Add more practical examples
-- [ ] Improve writeup quality
-- [ ] Add useful diagrams
-- [ ] Document additional lessons learned
+- [x] Reset the previous Bandit documentation.
+- [x] Establish the clean directory structure.
+- [x] Create the project README.
+- [ ] Establish the initial SSH connection.
+- [ ] Complete and document Level 0 → Level 1.
+- [ ] Continue through all Bandit challenges.
+- [ ] Document relevant Linux commands and concepts.
+- [ ] Capture supporting screenshots.
+- [ ] Review and verify all writeups.
+- [ ] Complete Level 32 → Level 33.
 
 ---
 
@@ -387,8 +474,6 @@ GitHub: [github.com/Z1AD-Z](https://github.com/Z1AD-Z)
 <div align="center">
 
 **Learn Linux. Solve Problems. Build Security Skills.**
-
-<br><br>
 
 Part of the Linux-Writeups learning repository.
 
