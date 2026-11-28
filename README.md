@@ -52,6 +52,9 @@ The goal is to build a structured and reusable knowledge base while developing p
 ```text
 Linux-Writeups/
 │
+├── .gitignore
+├── README.md
+│
 ├── Linux-Fundamentals/
 │   ├── commands/
 │   │   ├── cat.md
@@ -71,16 +74,62 @@ Linux-Writeups/
 │
 ├── OverTheWire/
 │   └── Bandit/
+│       ├── README.md
+│       │
 │       ├── levels/
-│       ├── screenshots/
-│       └── README.md
+│       │   ├── level_0.md
+│       │   ├── level_0_to_1.md
+│       │   ├── level_1_to_2.md
+│       │   ├── level_2_to_3.md
+│       │   ├── level_3_to_4.md
+│       │   ├── level_4_to_5.md
+│       │   ├── level_5_to_6.md
+│       │   ├── level_6_to_7.md
+│       │   ├── level_7_to_8.md
+│       │   ├── level_8_to_9.md
+│       │   ├── level_9_to_10.md
+│       │   └── level_10_to_11.md
+│       │
+│       └── screenshots/
+│           ├── level_0/
+│           │   └── 01-initial-ssh-connection.png
+│           │
+│           ├── level_0_to_1/
+│           │   └── level_0_to_1_01-readme-discovery.png
+│           │
+│           ├── level_1_to_2/
+│           │   └── level_1_to_2_01-dashed-filename.png
+│           │
+│           ├── level_2_to_3/
+│           │   └── level_2_to_3_01-spaces-in-filename.png
+│           │
+│           ├── level_3_to_4/
+│           │   └── level_3_to_4_01-hidden-file-discovery.png
+│           │
+│           ├── level_4_to_5/
+│           │   └── level_4_to_5_01-human-readable-file.png
+│           │
+│           ├── level_5_to_6/
+│           │   └── level_5_to_6_01-find-file-by-properties.png
+│           │
+│           ├── level_6_to_7/
+│           │   └── level_6_to_7_01-filesystem-wide-search.png
+│           │
+│           ├── level_7_to_8/
+│           │   └── level_7_to_8_01-grep-keyword-search.png
+│           │
+│           ├── level_8_to_9/
+│           │   └── level_8_to_9_01-sort-uniq-pipeline.png
+│           │
+│           ├── level_9_to_10/
+│           │   └── level_9_to_10_01-extracting-readable-strings.png
+│           │
+│           └── level_10_to_11/
 │
-├── resources/
-│   ├── recommended-books.md
-│   ├── recommended-courses.md
-│   └── useful-links.md
-│
-└── README.md
+└── Resources/
+    ├── recommended-books.md
+    ├── recommended-courses.md
+    └── useful-links.md
 ```
 
 ## Learning Approach
