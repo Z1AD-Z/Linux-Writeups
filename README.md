@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Linux_Tux.png" alt="Linux Tux Logo" width="150">
+</p>
+
 # Linux Writeups
 
 <p align="center">
