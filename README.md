@@ -1,14 +1,14 @@
-<p align="center">
-  <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Linux_Tux.png" alt="Linux Tux Logo" width="150">
-</p>
-
 # Linux Writeups
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/Z1AD-Z/Linux-Writeups/main/assets/linux-logo.png" alt="Linux Logo" width="150">
+  <img src="https://cdn.simpleicons.org/linux/000000/FFFFFF?viewbox=auto" alt="Linux Logo" width="100">
 </p>
 
-<h3 align="center">Learning Linux Through Practice, Exploration, and Security Challenges</h3>
+<h1 align="center">Linux Writeups</h1>
+
+<p align="center">
+  Linux fundamentals, command-line techniques, system administration, and practical security challenges.
+</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/OS-Linux-FCC624?logo=linux&logoColor=black" alt="Linux">
